@@ -3,6 +3,8 @@ package com.example.projectmm;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.Menu;
+import android.view.MenuItem;
 import android.view.View;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
@@ -139,5 +141,64 @@ public class TodoListActivity extends AppCompatActivity {
         } catch (Exception e) {
             return fallback;
         }
+    }
+
+    // --- Верхнее меню с тремя точками (OptionsMenu) ---
+
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        getMenuInflater().inflate(R.menu.main_menu, menu);
+        return true;
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        int id = item.getItemId();
+
+        if (id == R.id.action_todo) {
+            Toast.makeText(this, "You are already on To-Do List", Toast.LENGTH_SHORT).show();
+            return true;
+        } else if (id == R.id.action_schedule) {
+            startActivity(new Intent(this, ScheduleActivity.class));
+            finish();
+            return true;
+        } else if (id == R.id.action_ai) {
+            startActivity(new Intent(this, AiAssistantActivity.class));
+            finish();
+            return true;
+        } else if (id == R.id.action_about) {
+            showAboutDialog();
+            return true;
+        } else if (id == R.id.action_exit) {
+            showExitDialog();
+            return true;
+        }
+
+        return super.onOptionsItemSelected(item);
+    }
+
+    private void showAboutDialog() {
+        new AlertDialog.Builder(this)
+                .setTitle("About SmartSchedule")
+                .setMessage("SmartSchedule helps students organize their To-Do tasks, daily workload and weekly schedule.")
+                .setPositiveButton("OK", null)
+                .show();
+    }
+
+    /**
+     * Диалог подтверждения выхода из приложения (по заданию урока Menus & Dialogs).
+     */
+    private void showExitDialog() {
+        new AlertDialog.Builder(this)
+                .setTitle("Exit App")
+                .setMessage("Are you sure you want to close SmartSchedule?")
+                .setPositiveButton("Yes, exit", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        finish();
+                    }
+                })
+                .setNegativeButton("No", null)
+                .show();
     }
 }

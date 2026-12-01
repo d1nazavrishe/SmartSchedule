@@ -19,6 +19,8 @@
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
             android:background="@color/purple_neon"
+            android:theme="@style/ThemeOverlay.Material3.Dark.ActionBar"
+            app:popupTheme="@style/ThemeOverlay.Material3.Light"
             app:subtitle="Tap a task for details · Tap + to add"
             app:subtitleTextColor="#DDFFFFFF"
             app:title="My To-Do List"
