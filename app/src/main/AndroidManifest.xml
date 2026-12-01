@@ -27,6 +27,10 @@
             android:name=".RegisterActivity"
             android:exported="false" />
 
+        <activity
+            android:name=".TaskDetailsActivity"
+            android:exported="false" />
+
     </application>
 
 </manifest>
