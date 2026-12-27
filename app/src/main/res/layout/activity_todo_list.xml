@@ -1,55 +1,49 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/bg_warm"
     android:fitsSystemWindows="true"
-    android:layoutDirection="ltr">
+    android:layoutDirection="ltr"
+    android:orientation="vertical">
 
-    <LinearLayout
+    <!-- Верхняя панель MaterialToolbar (для меню с тремя точками OptionsMenu) -->
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical">
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/purple_neon"
+        android:theme="@style/ThemeOverlay.Material3.Dark.ActionBar"
+        app:popupTheme="@style/ThemeOverlay.Material3.Light"
+        app:subtitle="Tap for details · Long press to delete"
+        app:subtitleTextColor="#DDFFFFFF"
+        app:title="My To-Do List"
+        app:titleTextColor="@color/surface" />
 
-        <!-- Верхняя панель MaterialToolbar (для меню с тремя точками OptionsMenu) -->
-        <com.google.android.material.appbar.MaterialToolbar
-            android:id="@+id/toolbar"
-            android:layout_width="match_parent"
-            android:layout_height="?attr/actionBarSize"
-            android:background="@color/purple_neon"
-            android:theme="@style/ThemeOverlay.Material3.Dark.ActionBar"
-            app:popupTheme="@style/ThemeOverlay.Material3.Light"
-            app:subtitle="Tap a task for details · Tap + to add"
-            app:subtitleTextColor="#DDFFFFFF"
-            app:title="My To-Do List"
-            app:titleTextColor="@color/surface" />
+    <!-- Список объектов TodoItem из Firebase (высота 0dp + weight 1, чтобы кнопка внизу была видна) -->
+    <ListView
+        android:id="@+id/lvTasks"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:divider="@null"
+        android:dividerHeight="0dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp" />
 
-        <!-- Список объектов TodoItem через собственный адаптер TodoAdapter -->
-        <ListView
-            android:id="@+id/lvTasks"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
-            android:clipToPadding="false"
-            android:divider="@null"
-            android:dividerHeight="0dp"
-            android:paddingTop="8dp"
-            android:paddingBottom="88dp" />
-
-    </LinearLayout>
-
-    <!-- Кнопка "+" для добавления новой задачи в коллекцию ArrayList -->
-    <com.google.android.material.floatingactionbutton.FloatingActionButton
-        android:id="@+id/fabAddTask"
-        android:layout_width="wrap_content"
+    <!-- Кнопка перехода на экран добавления новой задачи AddTaskActivity -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnAdd"
+        style="@style/Widget.App.GradientButton"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_gravity="bottom|end"
-        android:layout_margin="20dp"
-        android:contentDescription="Add Task"
-        android:src="@drawable/ic_add"
-        app:backgroundTint="@color/pink_neon"
-        app:tint="@color/surface" />
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="4dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="14dp"
+        android:text="+ Add New Task" />
 
-</FrameLayout>
+</LinearLayout>

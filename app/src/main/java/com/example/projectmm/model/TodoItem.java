@@ -4,11 +4,14 @@ import java.io.Serializable;
 
 /**
  * Класс модели задачи из списка дел (To-Do).
- * Находится в пакете model, реализует Serializable для передачи через Intent между экранами.
- * Все поля инкапсулированы (private), а проверки корректности выполняются внутри сеттеров.
+ * Подготовлен для работы с Firebase Realtime Database:
+ * 1) имеет пустой конструктор public TodoItem() {} для чтения объектов из дерева Firebase;
+ * 2) имеет поле key (getKey / setKey) для хранения уникального ключа узла при удалении;
+ * 3) все поля private с проверками корректности в сеттерах и реализацией Serializable.
  */
 public class TodoItem implements Serializable {
 
+    private String key;             // Уникальный ключ узла в Firebase (заполняется при чтении)
     private String title;           // Название задачи (например, "Math Homework")
     private String category;        // Категория: Study, Sport, Entertainment, Hobby, Chores
     private int durationMinutes;    // Длительность выполнения в минутах (1 - 720)
@@ -17,6 +20,13 @@ public class TodoItem implements Serializable {
     private String preferredTime;   // Желаемое время суток: Morning, Afternoon, Evening, Any
     private int timesPerWeek;       // Сколько раз в неделю нужно выполнить (1 - 7)
     private boolean completed;      // Выполнена ли задача (true / false)
+
+    /**
+     * Пустой конструктор — обязателен для Firebase Realtime Database.
+     * При чтении Firebase создаёт пустой объект и заполняет поля через сеттеры.
+     */
+    public TodoItem() {
+    }
 
     /**
      * Полный конструктор: задаёт все свойства через сеттеры,
@@ -32,6 +42,16 @@ public class TodoItem implements Serializable {
         setPreferredTime(preferredTime);
         setTimesPerWeek(timesPerWeek);
         setCompleted(completed);
+    }
+
+    // --- Ключ узла в Firebase ---
+
+    public String getKey() {
+        return key;
+    }
+
+    public void setKey(String key) {
+        this.key = key;
     }
 
     // --- Геттеры и сеттеры с проверкой корректности (Validation) ---
@@ -58,7 +78,6 @@ public class TodoItem implements Serializable {
                 || "Entertainment".equalsIgnoreCase(category)
                 || "Hobby".equalsIgnoreCase(category)
                 || "Chores".equalsIgnoreCase(category)) {
-            // Приводим первую букву к заглавной
             String clean = category.trim();
             this.category = clean.substring(0, 1).toUpperCase() + clean.substring(1).toLowerCase();
         } else {
@@ -133,7 +152,6 @@ public class TodoItem implements Serializable {
         }
     }
 
-    // По конвенции Java геттер для boolean начинается с "is", а не "get"
     public boolean isCompleted() {
         return completed;
     }

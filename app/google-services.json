@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "956536878129",
+    "firebase_url": "https://smartshedule-8b597-default-rtdb.firebaseio.com",
+    "project_id": "smartshedule-8b597",
+    "storage_bucket": "smartshedule-8b597.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:956536878129:android:f38608c793936f60259110",
+        "android_client_info": {
+          "package_name": "com.example.projectmm"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAD97smDmHnGhXkcK0O4v1zGe7csg_CZrI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
